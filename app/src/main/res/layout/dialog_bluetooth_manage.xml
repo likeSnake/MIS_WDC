@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layout_margin="@dimen/dp_size_10"
+    android:background="@drawable/shape_round_all_white"
+    android:orientation="vertical">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="45dp"
+        android:gravity="center"
+        android:text="@string/dg_bluetooth_manage_title"
+        android:textColor="@color/black"
+        android:textSize="18sp" />
+
+    <LinearLayout
+        android:id="@+id/dialog_bluetooth_search"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="120dp"
+            android:layout_marginTop="@dimen/dp_size_5"
+            android:src="@mipmap/ic_search_bule" />
+
+        <TextView
+            android:id="@+id/searchStateWorkText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dp_size_5"
+            android:gravity="center"
+            android:textStyle="bold"
+            android:text="@string/dg_bluetooth_search_again"
+            android:textColor="@color/colorPrimary"
+            android:textSize="14sp" />
+
+    </LinearLayout>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/dp_size_5"
+        android:layout_marginTop="@dimen/dp_size_10"
+        android:text="@string/dg_bluetooth_manage_bond"
+        android:textColor="@color/black"
+        android:textSize="14sp"
+        android:textStyle="bold" />
+
+    <ListView
+        android:id="@+id/dialog_bluetooth_BondLV"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:divider="#787878"
+        android:dividerHeight="0.5dp"
+        android:listSelector="@null"
+        android:minHeight="40dp"
+        android:scrollbarSize="5dp"
+        android:scrollbarThumbVertical="@color/colorPrimary"
+        android:scrollbarTrackVertical="@color/color_blue1"
+        android:scrollbars="vertical" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="5dp"
+        android:text="@string/dg_bluetooth_manage_notbond"
+        android:layout_marginTop="@dimen/dp_size_10"
+        android:textColor="@color/black"
+        android:textSize="14sp"
+        android:textStyle="bold" />
+
+    <ListView
+        android:id="@+id/dialog_bluetooth_NotBondLV"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:divider="#787878"
+        android:dividerHeight="0.5dp"
+        android:listSelector="@null"
+        android:scrollbarSize="5dp"
+        android:scrollbarThumbVertical="@color/colorPrimary"
+        android:scrollbarTrackVertical="@color/color_blue1"
+        android:scrollbars="vertical" />
+
+</LinearLayout>
