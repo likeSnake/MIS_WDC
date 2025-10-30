@@ -2,38 +2,198 @@
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
     android:orientation="vertical">
 
     <LinearLayout
         android:id="@+id/titleLayout"
         android:layout_width="match_parent"
         android:layout_height="45dp"
-        android:background="@color/colorPrimary"
+
         android:gravity="center_vertical"
         android:orientation="horizontal">
 
         <TextView
             android:id="@+id/topTitleTV"
-            style="@style/style_ui_top"
-            android:layout_width="0dp"
+            android:gravity="center"
+            android:textSize="20sp"
+            android:layout_width="match_parent"
+            android:layout_height="45dp"
             android:layout_weight="1"
-            android:text="组合测距仪"
-            android:textColor="@color/white" />
+            android:text="激光位移传感器"
+            android:textColor="#494949" />
 
 
     </LinearLayout>
 
     <LinearLayout
-        android:id="@+id/bluetoothLayout"
+        android:id="@+id/machineBluetooth0"
+        android:layout_marginTop="20dp"
+        android:layout_marginBottom="30dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/titleLayout"
+        android:orientation="vertical">
+
+        <ImageView
+            android:layout_width="130dp"
+            android:layout_height="130dp"
+            android:layout_gravity="center_horizontal"
+            android:src="@mipmap/ic_bg_jiguang"/>
+
+            <TextView
+                android:id="@+id/bluetoothHint"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="点击选择蓝牙"
+                android:layout_gravity="center"
+                android:textSize="16sp"
+                android:textColor="#5A5A5A"/>
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/functionalZone"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="10dp"
+        android:background="@drawable/shape_round_all_white12"
+        android:padding="10dp"
+        android:layout_below="@+id/machineBluetooth0"
+        android:orientation="vertical">
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:layout_marginStart="15dp"
+            android:text="功能操作"
+            android:textColor="@color/black"
+            android:textSize="15sp"
+            android:textStyle="bold"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:layout_marginBottom="20dp"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:id="@+id/connect0"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+                
+                <ImageView
+                    android:id="@+id/icConnectState"
+                    android:layout_width="50dp"
+                    android:layout_height="50dp"
+                    android:src="@mipmap/ic_connect_cancel"/>
+
+                    <TextView
+                        android:id="@+id/connectState"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:text="连接"
+                        android:textSize="15sp"
+                        android:textColor="#4E4E4E"/>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/close0"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:id="@+id/icCloseState"
+                    android:layout_width="50dp"
+                    android:layout_height="50dp"
+                    android:src="@mipmap/ic_break_no"/>
+
+                <TextView
+                    android:id="@+id/closeStateText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="断开"
+                    android:textSize="15sp"
+                    android:textColor="#4E4E4E"/>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/open"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:id="@+id/icLaserOpen"
+                    android:layout_width="50dp"
+                    android:layout_height="50dp"
+                    android:src="@mipmap/ic_laser_close"/>
+
+                <TextView
+                    android:id="@+id/laserOpenText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="激光常亮开"
+                    android:textSize="15sp"
+                    android:textColor="#4E4E4E"/>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/close"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:id="@+id/icLaserClose"
+                    android:layout_width="50dp"
+                    android:layout_height="50dp"
+                    android:src="@mipmap/ic_laser_close_no"/>
+
+                <TextView
+                    android:id="@+id/laserCloseText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="激光常亮关"
+                    android:textSize="15sp"
+                    android:textColor="#4E4E4E"/>
+
+            </LinearLayout>
+
+
+        </LinearLayout>
+        
+    </LinearLayout>
+
+
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:paddingTop="10dp"
         android:orientation="horizontal"
         android:paddingHorizontal="@dimen/dp_size_10"
-        android:layout_below="@+id/titleLayout"
+        android:visibility="gone"
+        android:layout_below="@+id/functionalZone"
         android:gravity="center">
         <TextView
-            android:id="@+id/machineBluetooth0"
             android:layout_width="wrap_content"
             android:layout_height="40dp"
             android:layout_weight="1"
@@ -43,19 +203,7 @@
             android:textColor="@color/black"
             android:textSize="14sp" />
 
-        <TextView
-            android:id="@+id/deviceRtkTypeChoose0"
-            android:layout_width="wrap_content"
-            android:layout_height="40dp"
-            android:layout_weight="1"
-            android:visibility="gone"
-            android:background="@drawable/spinner_background"
-            android:gravity="center_vertical"
-            android:hint="@string/activity_bluetooth_tool_20250109141448050001_1"
-            android:textColor="@color/black"
-            android:textSize="14sp" />
         <Button
-            android:id="@+id/connect0"
             android:layout_width="80dp"
             android:layout_height="30dp"
             android:layout_marginStart="5dp"
@@ -74,7 +222,7 @@
             android:text="@string/activity_bluetooth_tool_20250109141448050001_3" />
 
         <Button
-            android:id="@+id/close0"
+
             android:layout_width="60dp"
             android:layout_height="30dp"
             android:layout_marginStart="5dp"
@@ -91,33 +239,18 @@
         android:paddingHorizontal="@dimen/dp_size_10"
         android:orientation="vertical"
         android:layout_marginBottom="@dimen/dp_size_10"
-        android:layout_below="@+id/layoutBt">
+        android:visibility="visible"
+        android:layout_below="@+id/functionalZone">
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/lineListLV"
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
-            android:background="@color/deep_back"
-            android:divider="@color/deep_back"
-            android:padding="5dp"
+            android:background="@null"
             android:dividerHeight="5dp"
             android:paddingVertical="14dp"
             android:scrollbars="none" />
-
-        <!--<LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="设备类型"
-                android:textSize="16sp"/>
-
-
-        </LinearLayout>-->
 
     </LinearLayout>
 
@@ -134,11 +267,10 @@
         android:layout_marginTop="10dp"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_below="@+id/bluetoothLayout"
+        android:visibility="gone"
         android:orientation="horizontal">
 
         <TextView
-            android:id="@+id/open"
             android:layout_width="0dp"
             android:layout_weight="1"
             android:layout_height="40dp"
@@ -153,7 +285,6 @@
             android:textSize="14sp" />
 
         <TextView
-            android:id="@+id/close"
             android:layout_width="0dp"
             android:layout_weight="1"
             android:layout_height="40dp"

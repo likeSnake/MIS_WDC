@@ -17,6 +17,9 @@ import android.bluetooth.BluetoothGattService;
 import android.bluetooth.BluetoothProfile;
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.graphics.Color;
+import android.graphics.Rect;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -24,7 +27,12 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowInsetsController;
+import android.view.WindowManager;
 import android.widget.Button;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.TextView;
 
@@ -47,13 +55,22 @@ import java.util.UUID;
 
 public class MainActivity extends AppCompatActivity {
 
-    TextView machineBluetooth0;
-    TextView open;
-    TextView close;
-    Button connect0;
-    Button close0;
+    LinearLayout machineBluetooth0;
+    TextView bluetoothHint;
+    LinearLayout open;
+    LinearLayout close;
+    LinearLayout connect0;
+    LinearLayout close0;
     Button send0;
     RecyclerView lineListLV;
+    TextView connectState;
+    TextView laserOpenText;
+    TextView closeStateText;
+    TextView laserCloseText;
+    ImageView icConnectState;
+    ImageView icCloseState;
+    ImageView icLaserOpen;
+    ImageView icLaserClose;
     private List<DeviceInfo> deviceInfoList = new ArrayList<>();
     private BluetoothDevice instrumentDevice;
     private BluetoothGatt bluetoothGatt;
@@ -62,11 +79,42 @@ public class MainActivity extends AppCompatActivity {
     private SharedPreferences prefs;
     private String WDC_URL = "http://angang.zhizhuwang.online/api/buss/dtu/getByDtuSeq/";
     private String FILE_NAME = "bluetoothZZW";
+    private boolean isBluetoothConnected = false;   // 蓝牙是否连接
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+
+        Window window = getWindow();
+        // 状态栏区域
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+            window.clearFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS);
+            window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
+            window.getDecorView().setSystemUiVisibility(
+                    View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN |
+                            View.SYSTEM_UI_FLAG_LAYOUT_STABLE);
+            window.setStatusBarColor(Color.TRANSPARENT);
+        }
+
+        // 设置状态栏文字为黑色（亮色模式）
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            // Android 11+
+            final WindowInsetsController insetsController = window.getInsetsController();
+            if (insetsController != null) {
+                insetsController.setSystemBarsAppearance(
+                        WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS,
+                        WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS);
+            }
+        } else {
+            // Android 6.0 ~ 10
+            View decor = window.getDecorView();
+            decor.setSystemUiVisibility(View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+                    | View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
+                    | View.SYSTEM_UI_FLAG_LAYOUT_STABLE);
+        }
+
+
         ActivityCompat.requestPermissions(this,
                 new String[]{
                         Manifest.permission.ACCESS_COARSE_LOCATION,
@@ -86,6 +134,36 @@ public class MainActivity extends AppCompatActivity {
         open = findViewById(R.id.open);
         close = findViewById(R.id.close);
         lineListLV = findViewById(R.id.lineListLV);
+        bluetoothHint = findViewById(R.id.bluetoothHint);
+        connectState = findViewById(R.id.connectState);
+        icConnectState = findViewById(R.id.icConnectState);
+        icCloseState = findViewById(R.id.icCloseState);
+        closeStateText = findViewById(R.id.closeStateText);
+        icLaserOpen = findViewById(R.id.icLaserOpen);
+        laserOpenText = findViewById(R.id.laserOpenText);
+        icLaserClose = findViewById(R.id.icLaserClose);
+        laserCloseText = findViewById(R.id.laserCloseText);
+
+        /*bluetoothHint.setText("WDC:1");
+        isBluetoothConnected = true;
+        connectionStatusChange();
+        setAdapter();*/
+    }
+
+    public void connectionStatusChange(){
+        if (isBluetoothConnected){
+            icConnectState.setImageResource(R.mipmap.ic_connecting);
+            icCloseState.setImageResource(R.mipmap.ic_break_no);
+
+            connectState.setText("已连接");
+            closeStateText.setText("断开");
+        }else{
+            icConnectState.setImageResource(R.mipmap.ic_connect_cancel);
+            icCloseState.setImageResource(R.mipmap.ic_break_yes);
+
+            connectState.setText("连接");
+            closeStateText.setText("已断开");
+        }
     }
     public void initData(){
         deviceInfoList.clear();
@@ -97,6 +175,26 @@ public class MainActivity extends AppCompatActivity {
 
     public void setAdapter(){
         runOnUiThread(()->{
+            /*deviceInfoList.add(new DeviceInfo("设备编号","33-250918001"));
+            DeviceInfo deviceInfo = new DeviceInfo("存储间隔", "1s");
+            deviceInfo.setClickable(true);
+            deviceInfoList.add(deviceInfo);*/
+            lineListLV.addItemDecoration(new RecyclerView.ItemDecoration() {
+                @Override
+                public void getItemOffsets(@NonNull Rect outRect, @NonNull View view,
+                                           @NonNull RecyclerView parent, @NonNull RecyclerView.State state) {
+                    int space = 25; // 间距，单位：px
+                    outRect.left = space;
+                    outRect.right = space;
+                    outRect.bottom = space;
+
+                    // 如果需要给第一个item也加顶部间距
+                    /*if (parent.getChildAdapterPosition(view) == 0) {
+                        outRect.top = space;
+                    }*/
+                }
+            });
+
             // 设置布局管理器
             lineListLV.setLayoutManager(new LinearLayoutManager(this));
             // 设置适配器
@@ -119,6 +217,8 @@ public class MainActivity extends AppCompatActivity {
         });
 
         close0.setOnClickListener(v->{
+            /*isBluetoothConnected = false;
+            connectionStatusChange();*/
             disconnect();
         });
 
@@ -221,14 +321,18 @@ public class MainActivity extends AppCompatActivity {
             DeviceInfo deviceInfo = data.get(position);
             holder.menu_title.setText(deviceInfo.getTitle());
             holder.menu_name.setText(deviceInfo.getInfo());
-
+            if (deviceInfo.isClickable()){
+                holder.ic_edit.setVisibility(View.VISIBLE);
+            }else{
+                holder.ic_edit.setVisibility(View.GONE);
+            }
             holder.itemView.setOnClickListener((v -> {
                 if (deviceInfo.isClickable()){
                     DialogUtil.showInputDialog(MainActivity.this, "修改存储间隔", null, new DialogUtil.InputDialogCallback() {
                         @Override
                         public void onConfirm(String input) {
-                            if (input.equals("0")){
-                                RxToast.MyToastError("存储间隔不能为零");
+                            if (input.equals("0") || input.isEmpty()){
+                                RxToast.MyToastError("存储间隔不能为零或空");
                                 return;
                             }
                             storageTemp = 1;
@@ -259,11 +363,13 @@ public class MainActivity extends AppCompatActivity {
          class ViewHolder extends RecyclerView.ViewHolder {
             TextView menu_title;
             TextView menu_name;
+            ImageView ic_edit;
 
             ViewHolder(View itemView) {
                 super(itemView);
                 menu_title = itemView.findViewById(R.id.menu_title);
                 menu_name = itemView.findViewById(R.id.menu_name);
+                ic_edit = itemView.findViewById(R.id.ic_edit);
             }
         }
     }
@@ -279,7 +385,10 @@ public class MainActivity extends AppCompatActivity {
 
                 if (op == 0) {
                     instrumentDevice = device;
-                    machineBluetooth0.setText(device.getName());
+                    bluetoothHint.setText(device.getName());
+
+                    isBluetoothConnected = false;
+                    connectionStatusChange();
                 }
             }
         });
@@ -322,13 +431,16 @@ public class MainActivity extends AppCompatActivity {
         public void onConnectionStateChange(BluetoothGatt gatt, int status, int newState) {
             Log.i("BLE", "连接状态变化: " + status + " -> " + newState);
             if (newState == BluetoothProfile.STATE_CONNECTED) {
-
+                isBluetoothConnected = true;
                 Log.i("BLE", "✅ 已连接，开始发现服务");
                 bluetoothGatt.discoverServices();
             } else if (newState == BluetoothProfile.STATE_DISCONNECTED) {
+                isBluetoothConnected = false;
                 Log.w("BLE", "❌ 已断开连接");
                 runOnUiThread(()->{
-                    machineBluetooth0.setText("已断开连接,点击重连");
+                    bluetoothHint.setText("已断开连接,点击重连");
+                    deviceInfoList.clear();
+                    setAdapter();
                     if (instrumentDevice != null ) {
                         hideLoading();
                         showLoading("重连中，请稍后");
@@ -336,6 +448,7 @@ public class MainActivity extends AppCompatActivity {
                     }
                 });
             }
+            runOnUiThread(()->{connectionStatusChange();});
         }
 
         @Override
@@ -344,7 +457,7 @@ public class MainActivity extends AppCompatActivity {
                 Log.i("BLE", "发现服务成功");
                 if (!onConnecting){
                     runOnUiThread(()->{
-                        machineBluetooth0.setText(instrumentDevice.getName());
+                        bluetoothHint.setText(instrumentDevice.getName());
                         onConnecting = true;
                         findAndSaveUUIDs(gatt);
                         initData();
@@ -433,7 +546,11 @@ public class MainActivity extends AppCompatActivity {
             bluetoothGatt.close();
             bluetoothGatt = null;
             instrumentDevice = null;
-            machineBluetooth0.setText("蓝牙已断开");
+            bluetoothHint.setText("点击选择蓝牙");
+            isBluetoothConnected = false;
+            connectionStatusChange();
+            deviceInfoList.clear();
+            setAdapter();
             Log.i("BLE", "蓝牙已断开");
         }
     }
@@ -692,6 +809,10 @@ public class MainActivity extends AppCompatActivity {
         if (value == 17){
             TargetSensor = 296 + (operationTemp*15) +1;
             System.out.println("匹配到目标传感器地址:"+ TargetSensor);
+
+            // 读取目标传感器地址值
+            //byte[] cmd = ModbusUtil.buildReadCmd(0xFF, TargetSensor, 1);
+            //writeData(cmd,TargetSensor,1000);
 
             hideLoading();
             operationTemp = 0;

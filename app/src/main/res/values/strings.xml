@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">组合测距仪</string>
+    <string name="app_name">激光位移传感器</string>
 
     <array name="file_choose_types">
         <item>微信接收(支持安卓15)</item>
